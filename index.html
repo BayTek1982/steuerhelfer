@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e13">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Steuer-Helfer">
+<title>Steuer-Helfer für Einsteiger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Die Steuererklärung in Deutschland Schritt für Schritt in einfacher Sprache erklärt. Keine Steuerberatung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and clear
+   IDEA a fintech terminal that plays tax lessons like short videos
+   PICTURE the lesson stage: animated SVG built step by step
+   COLOUR Kompass Dark: near-black ground, one accent per area
+   TYPE JetBrains Mono for headings + Inter for text
+   LAYOUT phone: header, tiles stacked; laptop: sidebar with search + bento grid */
+:root{color-scheme:light;--bg:#f6f8fb;--panel:#ffffff;--panel2:#eef2f7;--line:#d6dde6;--ink:#0d1520;--mute:#5a6878;--blue:#1f6fd1;--green:#0f9a62;--gold:#b07900;--red:#d1344f;--cyan:#0a8ea0;--purple:#6d4fd8;--warn-bg:#fff5db;--warn-line:#e0a800}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0e13;--panel:#111821;--panel2:#16202b;--line:#223042;--ink:#e6edf4;--mute:#8d9bab;--blue:#4ea1ff;--green:#3ddc97;--gold:#f5c451;--red:#ff6b81;--cyan:#36d6e7;--purple:#a78bfa;--warn-bg:#2a2210;--warn-line:#f5c451}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0e13;--panel:#111821;--panel2:#16202b;--line:#223042;--ink:#e6edf4;--mute:#8d9bab;--blue:#4ea1ff;--green:#3ddc97;--gold:#f5c451;--red:#ff6b81;--cyan:#36d6e7;--purple:#a78bfa;--warn-bg:#2a2210;--warn-line:#f5c451}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px,env(safe-area-inset-right,0px)) 10px max(4vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.brand{font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--gold);display:grid;place-items:center;color:#111;font-style:normal;font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;padding:7px 10px;font-size:14px;min-width:40px;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--panel2);color:var(--gold);font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(4vw,16px,env(safe-area-inset-right,0px)) 40px max(4vw,16px,env(safe-area-inset-left,0px))}
+.side{display:none}
+@media(min-width:1000px){.side{display:block;position:fixed;top:57px;bottom:0;left:0;width:280px;overflow:auto;border-right:1px solid var(--line);padding:16px;background:var(--panel)}.main{margin-left:280px}}
+.side input,.rech input,.rech select{width:100%;font:16px Inter,sans-serif;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.side h4{font:700 12px "JetBrains Mono",monospace;color:var(--mute);margin:16px 0 6px}
+.side a{display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
+.side a:hover,.side a.on{background:var(--panel2)}
+.side a.seen::after{content:" ✓";color:var(--green)}
+.warn{border:1.5px solid var(--warn-line);background:var(--warn-bg);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.warn b{display:block;font-family:"JetBrains Mono",monospace}
+.warn .sym{font:700 20px "JetBrains Mono",monospace;color:var(--warn-line);line-height:1.1}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:6px 0 8px}
+.hero p{color:var(--mute);margin:0 0 16px;max-width:60ch}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+@media(min-width:720px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1300px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:170px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--ac)}
+.tile svg.ic{width:38px;height:38px;color:var(--ac)}
+.tile h3{margin:4px 0 0;font-size:17px;line-height:1.2}
+.tile p{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
+.tile .bar{margin-top:auto;height:6px;border-radius:3px;background:var(--panel2);overflow:hidden}
+.tile .bar i{display:block;height:100%;background:var(--ac)}
+.tile .cnt{font:600 12px "JetBrains Mono",monospace;color:var(--mute)}
+.tile.wide{grid-column:span 2}
+.tile::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--ac);opacity:.09}
+.sec{margin:28px 0}
+.sec h2{font-size:20px;margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:700 12px "JetBrains Mono",monospace;color:var(--mute)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.back{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 12px;font-size:14px;text-decoration:none;color:var(--ink);min-height:40px}
+.ahead{display:flex;gap:14px;align-items:center;margin:14px 0 6px}
+.ahead svg{width:44px;height:44px;color:var(--ac);flex:none}
+.ahead h1{font-size:clamp(24px,4vw,34px);margin:0;line-height:1.1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card small{font:700 12px "JetBrains Mono",monospace;color:var(--ac)}
+.card h3{font-size:16px;margin:4px 0;font-family:Inter,sans-serif;letter-spacing:0}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.card .ok{float:right;color:var(--green);font-weight:700}
+.stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:360/220;width:100%}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage svg text{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.lwrap{display:grid;gap:16px}
+@media(min-width:1100px){.lwrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;min-height:96px}
+.cap small{font:700 12px "JetBrains Mono",monospace;color:var(--ac)}
+.cap p{margin:4px 0 0;font-size:17px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ctl button,.chip{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-height:42px;min-width:42px;padding:6px 10px;font-weight:600}
+.ctl button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.ctl input[type=range]{flex:1 1 140px;accent-color:var(--ac);height:42px}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.merk{border-left:4px solid var(--ac);background:var(--panel);border-radius:0 12px 12px 0;padding:12px 14px;font-weight:600}
+.merk span{font:700 12px "JetBrains Mono",monospace;color:var(--ac);display:block}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ib{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:12px 14px;font-size:15px}
+.ib b{display:block;font:700 13px "JetBrains Mono",monospace;color:var(--c);margin-bottom:4px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{border:1px solid var(--ac,var(--line));background:var(--ac,var(--panel));color:var(--bg);border-radius:12px;padding:10px 16px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.btn.ghost{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.qbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:760px}
+.qbox h2{font-family:Inter,sans-serif;letter-spacing:0;font-size:20px;line-height:1.3;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:16px;min-height:48px}
+.opt.r{border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,var(--bg))}
+.opt.f{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,var(--bg))}
+.qstage{max-width:420px;margin-bottom:10px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel2)}
+.rech{display:grid;gap:16px}
+@media(min-width:900px){.rech{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.form label span{font-weight:400;color:var(--mute);font-size:13px}
+.res{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;position:sticky;top:70px}
+.big{font:700 clamp(40px,7vw,64px)/1 "JetBrains Mono",monospace;color:var(--green);margin:6px 0;white-space:nowrap}
+.rows{display:grid;gap:8px;margin:14px 0}
+.row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) max-content;gap:8px;align-items:center;font-size:14px}
+.row .tr{height:14px;background:var(--panel2);border-radius:7px;position:relative;overflow:visible}
+.row .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+.row .tr .pm{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.calc{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.calc div{display:flex;justify-content:space-between;gap:10px}
+.calc div b{color:var(--ink);white-space:nowrap}
+#rbar{display:none}
+@media(max-width:899px){#rbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-weight:600}#rbar b{font:700 22px "JetBrains Mono",monospace;color:var(--green)}#app:has(#rbar){padding-bottom:90px}}
+.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--mute);font-size:13px}
+.src li{margin:4px 0;font-size:14px}
+@media(max-width:600px){.tile{min-height:150px;padding:14px}.tile.wide{grid-column:span 2}table{font-size:13px}th,td{padding:7px 6px}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <a class="brand mono" href="#start"><i>§</i>STEUER-HELFER</a>
+  <div class="seg" role="group" aria-label="Farbschema">
+    <button data-th="dark" title="Dunkel" aria-label="Dunkel">☾</button>
+    <button data-th="light" title="Hell" aria-label="Hell">☀</button>
+    <button data-th="auto" title="Auto" aria-label="Automatisch"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<nav class="side" id="side" aria-label="Lektionen">
+  <input id="such" type="search" placeholder="Suchen, z. B. Homeoffice" aria-label="Lektionen durchsuchen">
+  <div id="sideList"></div>
+</nav>
+<div class="main"><main class="wrap" id="app"><p>Die App wird geladen …</p></main></div>
+
+<script>
+{
+/* ---------- Werte (Stand Dezember 2026, Quellen siehe Startseite) ---------- */
+const AREAS=[
+ {k:'g',name:'Grundlagen',c:'blue',d:'Was ist die Steuererklärung, wer muss sie machen und warum lohnt sie sich?',ic:'doc'},
+ {k:'e',name:'ELSTER & Fristen',c:'green',d:'Konto anlegen, Formulare ausfüllen, Fristen einhalten, Bescheid prüfen.',ic:'key'},
+ {k:'w',name:'Werbungskosten',c:'gold',d:'Pendlerpauschale, Homeoffice, Arbeitsmittel und mehr – alles für den Job.',ic:'bag'},
+ {k:'s',name:'Sonderausgaben & Belastungen',c:'red',d:'Spenden, Vorsorge, Kinderbetreuung, Krankheitskosten, Handwerker.',ic:'heart'},
+ {k:'k',name:'Steuerklassen',c:'cyan',d:'Die sechs Klassen, Ehepaare und der Wechsel – einfach erklärt.',ic:'grid'}
+];
+const ICONS={
+ doc:'<path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ key:'<circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12h9M18 12v3M21 12v3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ bag:'<rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5h6v2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ grid:'<rect x="3" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ quiz:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17.5v.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+};
+const ic=(n)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
+/* Lektionen als Daten: Schritte (Text), Zeichnung (Szene), Infoboxen, Merksatz.
+   Szene-Elemente: [Art, Schritt, ...]  p=Pille b=Kasten t=Text a=Pfeil r=Balken o=Kreis v=Haken l=Linie d=Punkt */
+const L=[
+{id:'g1',a:'g',t:'Was ist eine Steuererklärung?',sub:'Die Jahresabrechnung mit dem Finanzamt',
+ steps:['Dein Arbeitgeber zieht jeden Monat Lohnsteuer von deinem Gehalt ab und schickt sie an das Finanzamt.',
+ 'Dieser Abzug ist nur eine Schätzung. Dein Arbeitgeber kennt deine Fahrtkosten, Spenden oder andere Ausgaben nicht.',
+ 'Mit der Steuererklärung rechnest du das Jahr genau ab. Du zeigst dem Finanzamt, was du wirklich ausgegeben hast.',
+ 'Hast du zu viel Steuer bezahlt, bekommst du Geld zurück. Bei Arbeitnehmern sind das oft mehrere Hundert Euro.'],
+ sc:[['b',1,15,40,105,48,'Arbeitgeber','blue'],['b',1,240,40,105,48,'Finanzamt','green'],['a',1,122,64,236,64,'gold'],['p',1,180,46,'Lohnsteuer','gold'],
+ ['p',2,180,92,'nur geschätzt','red'],
+ ['b',3,20,150,104,46,'Du','gold'],['a',3,126,160,250,92,'blue'],['p',3,150,122,'Erklärung','blue'],
+ ['a',4,292,92,292,150,'green'],['p',4,292,170,'+ Geld zurück','green']],
+ box:['Eine jährliche Abrechnung zwischen dir und dem Finanzamt.','Online über ELSTER. Grundlage ist die Lohnsteuerbescheinigung von deinem Arbeitgeber.','Zu viel gezahlte Steuer kommt zurück. Zu wenig gezahlte Steuer musst du nachzahlen.','Arbeitnehmer ohne Nebeneinkünfte bekommen meistens Geld zurück.'],
+ merk:'Die Lohnsteuer ist eine Schätzung – die Steuererklärung ist die genaue Abrechnung.'},
+{id:'g2',a:'g',t:'Wer muss eine Steuererklärung machen?',sub:'Die wichtigsten Pflicht-Fälle',
+ steps:['Viele Arbeitnehmer müssen keine Steuererklärung abgeben. In bestimmten Fällen ist sie aber Pflicht.',
+ 'Pflicht ist sie bei den Steuerklassen-Paaren III/V oder IV mit Faktor und bei Steuerklasse VI.',
+ 'Pflicht ist sie auch bei Nebeneinkünften über 410 Euro im Jahr, zum Beispiel aus Vermietung oder einem kleinen Gewerbe.',
+ 'Und bei Lohnersatz über 410 Euro im Jahr: Arbeitslosengeld, Elterngeld, Kurzarbeitergeld oder Krankengeld.',
+ 'Pflicht ist sie außerdem, wenn ein Freibetrag eingetragen ist oder das Finanzamt dich auffordert.'],
+ sc:[['t',1,20,26,'Pflicht, wenn …',14,'blue','start',700],['o',1,318,112,32,'red','PFLICHT'],
+ ['v',2,26,60,'blue'],['t',2,42,64,'Steuerklasse III/V, IV mit Faktor, VI',11,'ink','start'],
+ ['v',3,26,100,'blue'],['t',3,42,104,'Nebeneinkünfte über 410 €',11,'ink','start'],
+ ['v',4,26,140,'blue'],['t',4,42,144,'Lohnersatz über 410 €',11,'ink','start'],
+ ['v',5,26,180,'blue'],['t',5,42,184,'Freibetrag oder Aufforderung',11,'ink','start']],
+ box:['Wenn du eine Erklärung abgeben musst, heißt das Pflichtveranlagung.','Geh die Liste durch. Trifft ein Punkt auf dich zu, musst du abgeben.','Für Pflicht-Erklärungen gilt eine feste Frist: der 31. Juli des Folgejahres.','Unsicher? Gib lieber ab. Die Abgabe über ELSTER kostet nichts.'],
+ merk:'Steuerklasse III/V oder VI, Nebeneinkünfte oder Lohnersatz über 410 € – dann ist die Erklärung Pflicht.'},
+{id:'g3',a:'g',t:'Freiwillig abgeben lohnt sich',sub:'Vier Jahre Zeit und kein Risiko',
+ steps:['Musst du keine Erklärung abgeben, darfst du es trotzdem tun. Das heißt Antragsveranlagung.',
+ 'Dafür hast du vier Jahre Zeit. Die Erklärung für 2022 geht noch bis zum 31. Dezember 2026.',
+ 'Bei einer freiwilligen Erklärung gibt es keinen Verspätungszuschlag.',
+ 'Kommt doch eine Nachzahlung heraus, kannst du den Antrag innerhalb der Einspruchsfrist zurücknehmen.'],
+ sc:[['p',1,180,32,'freiwillig = Antragsveranlagung','blue'],
+ ['l',2,30,120,330,120,'mute'],['d',2,40,120,'gold'],['d',2,105,120,'mute'],['d',2,170,120,'mute'],['d',2,235,120,'mute'],['d',2,300,120,'red'],
+ ['t',2,40,142,'2022',11,'ink'],['t',2,105,142,'2023',11,'mute'],['t',2,170,142,'2024',11,'mute'],['t',2,235,142,'2025',11,'mute'],['t',2,300,142,'Ende 2026',11,'red'],
+ ['p',2,170,96,'4 Jahre Zeit','gold'],
+ ['p',3,180,176,'kein Verspätungszuschlag','green'],
+ ['p',4,180,205,'Nachzahlung? Antrag zurücknehmen','blue']],
+ box:['Eine Steuererklärung, die du abgibst, obwohl du nicht musst.','Einfach über ELSTER abgeben – bis zu vier Jahre rückwirkend.','Du kannst nur gewinnen: Geld zurück oder Antrag zurücknehmen.','Schau jetzt nach 2022: Diese Erklärung geht nur noch bis 31.12.2026.'],
+ merk:'Freiwillig hast du vier Jahre Zeit – und musst keinen Verspätungszuschlag fürchten.'},
+{id:'g4',a:'g',t:'Grundfreibetrag und Steuersatz',sub:'Wie viel Steuer auf welchen Euro?',
+ steps:['Ein Teil deines Einkommens bleibt immer steuerfrei. Das ist der Grundfreibetrag.',
+ '2025 sind das 12.096 Euro, 2026 sind es 12.348 Euro. Bei Ehepaaren gilt der doppelte Betrag.',
+ 'Über dem Grundfreibetrag steigt der Steuersatz langsam an: von 14 Prozent bis 42 Prozent.',
+ 'Für sehr hohe Einkommen, ab 277.826 Euro im Jahr, gilt der Spitzensatz von 45 Prozent.',
+ 'Wichtig: Jeder Euro, den du absetzt, spart so viel Steuer, wie dein persönlicher Steuersatz für den letzten Euro beträgt.'],
+ sc:[['r',1,22,190,56,6,'green','0 %','frei'],
+ ['p',2,95,26,'2025: 12.096 €','blue'],['p',2,262,26,'2026: 12.348 €','green'],
+ ['r',3,88,190,56,44,'gold','14–24 %','unten'],['r',3,154,190,56,76,'gold','24–42 %','Mitte'],['r',3,220,190,56,97,'gold','42 %','hoch'],
+ ['r',4,286,190,56,104,'red','45 %','Spitze'],
+ ['p',5,150,58,'je höher, desto mehr spart ein Euro','cyan']],
+ box:['Der Teil deines Einkommens, auf den du nie Einkommensteuer zahlst.','Er wird automatisch berücksichtigt – du musst nichts eintragen.','Wer wenig verdient, zahlt wenig oder gar keine Steuer.','Grenzsteuersatz = Steuersatz auf deinen letzten Euro. Er bestimmt, wie viel dir Absetzen bringt.'],
+ merk:'Bis zum Grundfreibetrag: 0 % Steuer. Danach steigt der Satz von 14 % bis 42 %.'},
+
+{id:'e1',a:'e',t:'Das ELSTER-Konto anlegen',sub:'Einmal einrichten, jedes Jahr nutzen',
+ steps:['ELSTER ist das kostenlose Online-Portal der Steuerverwaltung. Du findest es unter elster.de.',
+ 'Zum Registrieren gibst du deine Steuer-Identifikationsnummer und deine E-Mail-Adresse an.',
+ 'Danach kommt eine Aktivierungs-ID per E-Mail und ein Aktivierungs-Code per Brief. Der Brief braucht oft ein bis zwei Wochen.',
+ 'Mit beiden Codes lädst du deine Zertifikatsdatei herunter. Sie ist zusammen mit deinem Passwort dein Schlüssel zu ELSTER.'],
+ sc:[['b',1,15,28,150,50,'elster.de|kostenlos','green'],
+ ['a',2,167,53,193,53,'mute'],['b',2,195,28,150,50,'Registrieren|Steuer-ID + E-Mail','blue'],
+ ['a',3,270,80,270,126,'mute'],['b',3,195,128,150,50,'Zwei Codes|E-Mail + Brief','gold'],
+ ['a',4,193,153,167,153,'mute'],['b',4,15,128,150,50,'Zertifikat|+ Passwort','green'],['p',4,90,202,'dein Schlüssel','green']],
+ box:['Das offizielle Online-Portal für deine Steuererklärung – ohne Kosten.','Steuer-ID steht auf deiner Lohnsteuerbescheinigung oder im Brief vom Bundeszentralamt.','Mit ELSTER gibst du ab, prüfst Bescheide und legst Einspruch ein.','Leg das Konto früh an. Speicher die Zertifikatsdatei an zwei sicheren Orten.'],
+ merk:'Steuer-ID + E-Mail → Codes per Mail und Brief → Zertifikat + Passwort.'},
+{id:'e2',a:'e',t:'Hauptvordruck und Anlagen',sub:'Welche Formulare brauche ich?',
+ steps:['Die Steuererklärung besteht aus dem Hauptvordruck und verschiedenen Anlagen.',
+ 'Im Hauptvordruck stehen deine persönlichen Daten: Name, Adresse, Religion und Bankverbindung.',
+ 'Die Anlage N ist für Arbeitnehmer am wichtigsten. Hier stehen dein Lohn und deine Werbungskosten.',
+ 'In der Anlage Vorsorgeaufwand stehen Renten-, Kranken- und Pflegeversicherung. Vieles ist schon vorausgefüllt.',
+ 'Weitere Anlagen nur bei Bedarf: Sonderausgaben, Kind, Haushaltsnahe Aufwendungen, Außergewöhnliche Belastungen.'],
+ sc:[['b',1,15,30,125,160,'Haupt-|vordruck','blue'],
+ ['t',2,78,150,'Name · Adresse',10,'mute'],['t',2,78,168,'Religion · Bank',10,'mute'],
+ ['b',3,160,30,185,38,'Anlage N','gold'],['a',3,142,49,158,49,'mute'],
+ ['b',4,160,78,185,38,'Anlage Vorsorgeaufwand','green'],['a',4,142,97,158,97,'mute'],
+ ['b',5,160,126,185,30,'Anlage Sonderausgaben','mute'],['b',5,160,162,185,30,'Kind · Haushalt · …','mute']],
+ box:['Hauptvordruck = Grundformular. Anlagen = Zusatzblätter für einzelne Themen.','In ELSTER wählst du die Anlagen aus, die du brauchst.','Die Anlage N ist für Arbeitnehmer der wichtigste Teil.','Nicht jede Anlage ausfüllen – nur die, die auf dich zutreffen.'],
+ merk:'Arbeitnehmer brauchen fast immer: Hauptvordruck, Anlage N und Anlage Vorsorgeaufwand.'},
+{id:'e3',a:'e',t:'Belegabruf: Daten übernehmen',sub:'Die vorausgefüllte Steuererklärung',
+ steps:['Viele Daten hat das Finanzamt schon: deinen Lohn, die Lohnsteuer, Kranken- und Rentenversicherung.',
+ 'In ELSTER kannst du diese Daten abrufen und in deine Erklärung übernehmen. Das heißt Belegabruf.',
+ 'Den Belegabruf musst du einmal beantragen. Dafür kommt ein Abrufcode per Post.',
+ 'Prüfe die Daten mit deiner Lohnsteuerbescheinigung. Deine Ausgaben wie Fahrten oder Spenden trägst du selbst ein.'],
+ sc:[['b',1,15,28,115,52,'Finanzamt|hat Daten','green'],
+ ['p',1,72,106,'Lohn','mute'],['p',1,72,134,'Lohnsteuer','mute'],['p',1,72,162,'Krankenkasse','mute'],['p',1,72,190,'Rente','mute'],
+ ['a',2,132,54,228,54,'blue'],['p',2,180,36,'Belegabruf','blue'],['b',2,230,28,115,52,'Deine|Erklärung','blue'],
+ ['p',3,288,112,'Code per Post','gold'],
+ ['v',4,220,160,'green'],['t',4,236,164,'prüfen',12,'ink','start'],['t',4,236,188,'+ Ausgaben ergänzen',11,'mute','start']],
+ box:['Daten, die Arbeitgeber, Krankenkasse und andere schon ans Finanzamt gemeldet haben.','In ELSTER: „Belegabruf“ beantragen, Code eingeben, Daten übernehmen.','Weniger Tippen, weniger Fehler.','Übernommene Daten trotzdem prüfen. Fehler passieren auch bei den Meldungen.'],
+ merk:'Belegabruf spart Arbeit – deine Ausgaben musst du aber selbst eintragen.'},
+{id:'e4',a:'e',t:'Fristen: Bis wann abgeben?',sub:'Pflicht, mit Berater und freiwillig',
+ steps:['Für Pflicht-Erklärungen ohne Steuerberater gilt: Abgabe bis 31. Juli des Folgejahres.',
+ 'Für 2025 war das der 31. Juli 2026. Für 2026 ist es Montag, der 2. August 2027, weil der 31. Juli 2027 ein Samstag ist.',
+ 'Mit Steuerberater oder Lohnsteuerhilfeverein gilt eine längere Frist. Für 2025 ist das der 1. März 2027.',
+ 'Wer eine Pflicht-Erklärung zu spät abgibt, riskiert einen Verspätungszuschlag: mindestens 25 Euro pro angefangenem Monat.',
+ 'Für freiwillige Erklärungen gilt: vier Jahre Zeit und kein Verspätungszuschlag.'],
+ sc:[['p',1,180,28,'Pflicht: 31. Juli des Folgejahres','blue'],
+ ['l',1,20,108,340,108,'mute'],
+ ['d',2,45,108,'red'],['t',2,45,92,'31.07.2026',11,'ink'],['t',2,45,128,'für 2025',10,'mute'],
+ ['d',2,315,108,'blue'],['t',2,315,92,'02.08.2027',11,'ink'],['t',2,315,128,'für 2026',10,'mute'],
+ ['d',3,180,108,'gold'],['t',3,180,92,'01.03.2027',11,'ink'],['t',3,180,128,'2025 mit Berater',10,'mute'],
+ ['p',4,180,164,'zu spät: ab 25 € pro Monat','red'],
+ ['p',5,180,200,'freiwillig: 4 Jahre, kein Zuschlag','green']],
+ box:['Eine Frist ist der letzte Tag, an dem die Erklärung beim Finanzamt sein muss.','Fällt das Fristende auf Samstag, Sonntag oder Feiertag, gilt der nächste Werktag.','Pflicht-Erklärung zu spät = Zuschlag möglich. Freiwillig = kein Zuschlag.','Schaffst du es nicht? Beantrage vorher eine Fristverlängerung mit Begründung.'],
+ merk:'Pflicht: 31. Juli des Folgejahres. Freiwillig: vier Jahre Zeit.'},
+{id:'e5',a:'e',t:'Steuerbescheid und Einspruch',sub:'Prüfen lohnt sich',
+ steps:['Einige Wochen nach der Abgabe kommt der Steuerbescheid – digital in ELSTER oder per Post.',
+ 'Vergleiche den Bescheid mit deiner Erklärung. Weicht das Finanzamt ab, steht der Grund unter „Erläuterungen“.',
+ 'Ist etwas falsch, kannst du innerhalb eines Monats Einspruch einlegen. Das geht kostenlos in ELSTER.',
+ 'Der Bescheid gilt vier Tage nach dem Absenden als bekannt gegeben. Ab dann läuft der eine Monat.'],
+ sc:[['b',1,15,30,110,120,'Steuer-|bescheid','green'],
+ ['b',2,235,30,110,120,'Deine|Erklärung','blue'],['t',2,180,98,'=?',26,'gold','middle',700],
+ ['p',3,180,176,'Einspruch: 1 Monat Zeit','red'],
+ ['p',4,180,205,'Absenden + 4 Tage = Start','mute']],
+ box:['Der Bescheid ist die Antwort des Finanzamts auf deine Erklärung.','Zahl für Zahl vergleichen, vor allem die Werbungskosten.','Ein Einspruch kostet nichts. Das Finanzamt prüft dann noch einmal.','Notiere dir das Datum auf dem Bescheid und rechne die Frist sofort aus.'],
+ merk:'Bescheid prüfen – bei Fehlern innerhalb eines Monats Einspruch einlegen.'},
+
+{id:'w1',a:'w',t:'Werbungskosten und Pauschale',sub:'1.230 Euro gibt es immer',
+ steps:['Werbungskosten sind Ausgaben für deinen Job: Fahrten zur Arbeit, Arbeitsmittel, Fortbildung.',
+ 'Das Finanzamt zieht automatisch 1.230 Euro ab. Das ist die Werbungskostenpauschale. Dafür brauchst du keine Belege.',
+ 'Hast du mehr Werbungskosten, trägst du alle ein. Dann zählt dein höherer Betrag.',
+ 'Beispiel: 1.800 Euro Kosten minus 1.230 Euro Pauschale sind 570 Euro mehr. Bei 30 Prozent Steuersatz sind das rund 171 Euro zurück.'],
+ sc:[['p',1,70,26,'Fahrten','gold'],['p',1,180,26,'Arbeitsmittel','gold'],['p',1,292,26,'Fortbildung','gold'],
+ ['r',2,60,190,90,82,'gold','1.230 €','Pauschale'],
+ ['r',3,210,190,90,120,'green','1.800 €','deine Kosten'],
+ ['l',4,150,108,310,108,'red',1],['p',4,318,138,'+ 570 €','red'],['t',4,105,72,'≈ 171 € zurück',13,'green','middle',700]],
+ box:['Alle Ausgaben, die du hast, um Geld im Job zu verdienen.','In der Anlage N eintragen. Belege aufheben.','Erst ab 1.230 Euro bringt jeder weitere Euro Geld zurück.','Rechne zuerst die Fahrten aus – oft reichen sie schon über die Pauschale.'],
+ merk:'1.230 € Pauschale gibt es immer – alles darüber bringt Geld zurück.'},
+{id:'w2',a:'w',t:'Pendlerpauschale',sub:'Entfernungspauschale für den Arbeitsweg',
+ steps:['Für den Weg zur Arbeit gibt es die Entfernungspauschale. Egal ob du mit Auto, Rad, Bus oder zu Fuß fährst.',
+ 'Es zählt nur die einfache Strecke, also nicht hin und zurück. Maßgeblich ist die kürzeste Straßenverbindung.',
+ 'Für 2025: 30 Cent pro Kilometer für die ersten 20 Kilometer, ab dem 21. Kilometer 38 Cent.',
+ 'Ab 2026 gilt: 38 Cent ab dem ersten Kilometer.',
+ 'Beispiel für 2026: 15 Kilometer mal 220 Arbeitstage mal 0,38 Euro sind 1.254 Euro.'],
+ sc:[['b',1,15,60,80,44,'Zuhause','blue'],['b',1,265,60,80,44,'Arbeit','green'],
+ ['l',2,97,82,263,82,'gold'],['p',2,180,62,'15 km einfach','gold'],
+ ['p',3,110,130,'2025: 0,30 € bis 20 km','mute'],['p',3,280,130,'0,38 € ab 21 km','mute'],
+ ['p',4,180,162,'2026: 0,38 € ab km 1','green'],
+ ['t',5,180,202,'15 km × 220 × 0,38 € = 1.254 €',13,'gold','middle',700]],
+ box:['Eine feste Pauschale pro Arbeitstag und Kilometer für den Arbeitsweg.','Entfernung × Arbeitstage × Satz. Nur Tage, an denen du wirklich hingefahren bist.','Schon ab etwa 15 km Arbeitsweg liegst du oft über der Pauschale von 1.230 €.','Ohne eigenes Auto gilt eine Grenze von 4.500 € im Jahr. Mit eigenem Auto gibt es keine Grenze.'],
+ merk:'Einfache Strecke × Arbeitstage × 0,38 € (ab 2026).'},
+{id:'w3',a:'w',t:'Homeoffice-Pauschale',sub:'6 Euro pro Tag zu Hause',
+ steps:['Für jeden Tag, an dem du überwiegend zu Hause arbeitest, gibt es 6 Euro.',
+ 'Höchstens 1.260 Euro im Jahr. Das entspricht 210 Tagen.',
+ 'Ein eigenes Arbeitszimmer brauchst du dafür nicht. Der Küchentisch reicht.',
+ 'Achtung: Die Homeoffice-Pauschale gehört zu den Werbungskosten. Sie bringt nur etwas, wenn alles zusammen über 1.230 Euro liegt.',
+ 'Fährst du am selben Tag ins Büro, gibt es in der Regel nur die Pendlerpauschale – nicht beides.'],
+ sc:[['r',1,70,190,90,57,'gold','600 €','100 Tage'],
+ ['r',2,200,190,90,120,'green','1.260 €','max. 210 Tage'],
+ ['p',3,180,24,'kein Arbeitszimmer nötig','blue'],
+ ['l',4,55,75,305,75,'red',1],['t',4,340,92,'1.230 €',10,'red','end'],
+ ['p',5,135,48,'Büro ODER Homeoffice','mute']],
+ box:['Eine Pauschale für Tage, an denen du von zu Hause arbeitest.','Homeoffice-Tage im Jahr zählen, mal 6 Euro, höchstens 1.260 Euro.','Allein reicht sie knapp nicht über die 1.230 € – zusammen mit Fahrten oft schon.','Führe einen einfachen Kalender: welcher Tag Büro, welcher Tag Homeoffice.'],
+ merk:'6 € pro Homeoffice-Tag, höchstens 1.260 € im Jahr.'},
+{id:'w4',a:'w',t:'Arbeitsmittel',sub:'Laptop, Fachbuch, Werkzeug',
+ steps:['Arbeitsmittel sind Dinge, die du fast nur für deinen Job nutzt: Laptop, Fachbücher, Werkzeug, typische Berufskleidung.',
+ 'Kostet ein Arbeitsmittel bis 952 Euro mit Mehrwertsteuer, setzt du den ganzen Preis im Kaufjahr ab.',
+ 'Teurere Dinge werden auf mehrere Jahre verteilt. Ausnahme: Computer und Software kannst du sofort ganz absetzen.',
+ 'Nutzt du etwas auch privat, setzt du nur den beruflichen Anteil ab, zum Beispiel 50 Prozent.',
+ 'Bis etwa 110 Euro im Jahr erkennen viele Finanzämter Arbeitsmittel ohne Beleg an. Ein Recht darauf gibt es aber nicht.'],
+ sc:[['p',1,70,28,'Laptop','gold'],['p',1,180,28,'Fachbuch','gold'],['p',1,290,28,'Werkzeug','gold'],['p',1,180,56,'Berufskleidung','gold'],
+ ['b',2,15,84,155,52,'bis 952 €|sofort absetzen','green'],
+ ['b',3,190,84,155,52,'teurer: verteilen|PC + Software: sofort','gold'],
+ ['o',4,40,166,22,'blue','50 %'],['t',4,72,170,'nur beruflicher Anteil',11,'ink','start'],
+ ['p',5,180,206,'110 € oft ohne Beleg','mute']],
+ box:['Gegenstände, die du für die Arbeit brauchst und kaufst.','Rechnung aufheben, Preis in der Anlage N eintragen.','Bis 952 € (800 € netto) alles im Kaufjahr – teurer wird verteilt.','Computer, Laptop und Software gelten steuerlich nach einem Jahr als abgeschrieben.'],
+ merk:'Bis 952 € sofort absetzen – Computer und Software sogar unabhängig vom Preis.'},
+{id:'w5',a:'w',t:'Weitere Werbungskosten',sub:'Kleine Posten, die sich summieren',
+ steps:['Fortbildung: Kurse, Seminare, Fachbücher und die Fahrten dorthin.',
+ 'Bewerbungen: Mappen, Porto, Fotos und Fahrten zu Vorstellungsgesprächen.',
+ 'Kontoführung: 16 Euro pauschal werden meist ohne Nachweis anerkannt.',
+ 'Beruflicher Umzug: Umzugskosten, wenn du wegen des Jobs umziehst.',
+ 'Typische Berufskleidung und ihre Reinigung, Beiträge zu Gewerkschaft oder Berufsverband.'],
+ sc:[['p',1,95,40,'Fortbildung','gold'],['p',2,265,40,'Bewerbungen','gold'],
+ ['p',3,95,95,'Kontoführung 16 €','gold'],['p',4,265,95,'Beruflicher Umzug','gold'],
+ ['p',5,180,150,'Berufskleidung + Reinigung','gold'],['p',5,180,184,'Gewerkschaft · Berufsverband','gold']],
+ box:['Weitere Ausgaben, die mit deinem Job zusammenhängen.','Alles in der Anlage N unter „Weitere Werbungskosten“ eintragen.','Viele kleine Beträge bringen dich zusammen über die 1.230 €.','Leg einen Ordner oder eine Foto-Mappe an und sammle Belege übers Jahr.'],
+ merk:'Kleine Posten summieren sich – Belege übers Jahr sammeln.'},
+
+{id:'s1',a:'s',t:'Sonderausgaben – was ist das?',sub:'Private Ausgaben, die der Staat fördert',
+ steps:['Sonderausgaben sind private Ausgaben, die trotzdem deine Steuer senken.',
+ 'Ohne Nachweis gibt es 36 Euro Pauschale, bei Ehepaaren 72 Euro.',
+ 'Dazu gehören Vorsorge wie Renten-, Kranken- und Pflegeversicherung, Kirchensteuer, Spenden, Kinderbetreuung und die erste Ausbildung.',
+ 'Die Vorsorgebeiträge aus deinem Lohn übernimmt ELSTER meist automatisch aus der Lohnsteuerbescheinigung.'],
+ sc:[['b',1,15,26,140,48,'private Ausgaben','mute'],['a',1,157,50,203,50,'red'],['b',1,205,26,140,48,'Steuer sinkt','red'],
+ ['o',2,55,130,28,'red','36 €'],['t',2,55,176,'allein',10,'mute'],['o',2,135,130,28,'red','72 €'],['t',2,135,176,'Ehepaar',10,'mute'],
+ ['p',3,282,104,'Vorsorge','red'],['p',3,282,132,'Kirchensteuer','red'],['p',3,282,160,'Spenden','red'],['p',3,282,188,'Kinderbetreuung','red'],
+ ['t',4,95,206,'Vorsorge: meist automatisch',11,'blue']],
+ box:['Bestimmte private Kosten, die das Gesetz steuerlich begünstigt.','In ELSTER in der Anlage Sonderausgaben und der Anlage Vorsorgeaufwand.','Sie senken dein zu versteuerndes Einkommen.','Die 36 € gibt es automatisch – Belege lohnen sich erst darüber.'],
+ merk:'Sonderausgaben: privat, aber steuerlich gefördert – 36 € gibt es immer.'},
+{id:'s2',a:'s',t:'Spenden und Kirchensteuer',sub:'Gutes tun und Steuern sparen',
+ steps:['Spenden an gemeinnützige Vereine, Hilfsorganisationen oder Parteien kannst du absetzen.',
+ 'Bis 300 Euro pro Spende reicht als Nachweis der Kontoauszug.',
+ 'Bei größeren Spenden brauchst du eine Zuwendungsbestätigung der Organisation.',
+ 'Auch die Kirchensteuer, die du gezahlt hast, ist eine Sonderausgabe. Sie steht auf deiner Lohnsteuerbescheinigung.'],
+ sc:[['b',1,15,40,105,50,'Spende','red'],['a',1,122,65,238,65,'red'],['b',1,240,40,105,50,'Verein|gemeinnützig','green'],
+ ['p',2,180,120,'bis 300 €: Kontoauszug','green'],
+ ['p',3,180,152,'über 300 €: Bestätigung','gold'],
+ ['p',4,180,192,'Kirchensteuer = Sonderausgabe','blue']],
+ box:['Freiwillige Zahlungen an anerkannte gemeinnützige Organisationen.','Betrag und Empfänger in der Anlage Sonderausgaben eintragen.','Spenden senken dein Einkommen und damit deine Steuer.','Sachspenden wie Kleidung zählen auch – mit Bestätigung über den Wert.'],
+ merk:'Bis 300 € reicht der Kontoauszug, darüber die Zuwendungsbestätigung.'},
+{id:'s3',a:'s',t:'Kinderbetreuung und Ausbildung',sub:'Kita, Tagesmutter, erstes Studium',
+ steps:['Kita, Tagesmutter, Hort: Seit 2025 zählen 80 Prozent der Kosten, höchstens 4.800 Euro pro Kind und Jahr.',
+ 'Das gilt für Kinder unter 14 Jahren. Bezahlt werden muss per Überweisung, nicht bar.',
+ 'Essen in der Kita zählt nicht – nur die Betreuung selbst.',
+ 'Kosten deiner ersten Ausbildung oder deines Erststudiums: bis 6.000 Euro im Jahr als Sonderausgabe.'],
+ sc:[['r',1,30,190,62,120,'gold','6.000 €','Kosten'],['r',1,105,190,62,96,'green','4.800 €','80 %, max.'],
+ ['p',2,268,52,'unter 14 · Überweisung','blue'],
+ ['p',3,268,92,'Essen zählt nicht','red'],
+ ['b',4,195,130,150,52,'Erstausbildung|bis 6.000 €','blue']],
+ box:['Kosten für die Betreuung deiner Kinder und für deine erste Ausbildung.','In ELSTER: Anlage Kind bzw. Anlage Sonderausgaben.','80 % der Betreuungskosten senken dein Einkommen, bis 4.800 € je Kind.','Rechnung der Kita aufheben: Betreuung und Essen müssen getrennt stehen.'],
+ merk:'Kinderbetreuung: 80 % der Kosten, höchstens 4.800 € pro Kind.'},
+{id:'s4',a:'s',t:'Außergewöhnliche Belastungen',sub:'Krankheit, Pflege und mehr',
+ steps:['Das sind hohe Kosten, die du nicht vermeiden kannst und die andere nicht haben – zum Beispiel bei Krankheit, Pflege oder einem Todesfall.',
+ 'Beispiele: Zahnersatz, Brille, Zuzahlungen für Medikamente, Kur mit ärztlicher Verordnung.',
+ 'Einen Teil musst du selbst tragen. Das heißt zumutbare Belastung. Sie liegt je nach Einkommen und Familie bei 1 bis 7 Prozent deines Einkommens.',
+ 'Nur was darüber liegt, senkt deine Steuer. Darum lohnt es sich, alle Belege eines Jahres zu sammeln.',
+ 'Menschen mit Behinderung bekommen einen festen Pauschbetrag – ohne einzelne Belege.'],
+ sc:[['p',1,70,26,'Krankheit','red'],['p',1,180,26,'Pflege','red'],['p',1,290,26,'Todesfall','red'],
+ ['p',2,272,82,'Zahnersatz','mute'],['p',2,272,110,'Brille','mute'],['p',2,272,138,'Zuzahlungen','mute'],
+ ['r',3,40,196,100,130,'gold','2.000 €',''],['r',3,40,196,100,52,'red','',''],['t',3,90,176,'selbst tragen',11,'ink'],
+ ['t',4,90,112,'zählt',13,'green','middle',700],
+ ['p',5,268,184,'Behinderten-Pauschbetrag','blue']],
+ box:['Zwangsläufige, besonders hohe private Kosten.','Belege sammeln und in der Anlage Außergewöhnliche Belastungen eintragen.','Nur der Teil über der zumutbaren Belastung senkt die Steuer.','Fasse teure Behandlungen wenn möglich in einem Jahr zusammen.'],
+ merk:'Nur Kosten über der zumutbaren Belastung (1–7 %) senken die Steuer.'},
+{id:'s5',a:'s',t:'Haushaltsnahe Dienste und Handwerker',sub:'Hier sinkt die Steuer direkt',
+ steps:['Hier sinkt nicht dein Einkommen, sondern direkt deine Steuer. Das ist besonders viel wert.',
+ 'Handwerker in der Wohnung: 20 Prozent der Arbeitskosten, höchstens 1.200 Euro weniger Steuer im Jahr.',
+ 'Haushaltsnahe Dienste wie Reinigung, Gartenpflege oder Hausmeister: 20 Prozent, höchstens 4.000 Euro.',
+ 'Es zählen nur Arbeits- und Fahrtkosten, kein Material. Bezahlt werden muss per Überweisung.',
+ 'Tipp für Mieter: In der Nebenkostenabrechnung stehen oft Hausmeister, Treppenreinigung oder Schornsteinfeger.'],
+ sc:[['b',1,15,22,150,42,'Einkommen sinkt','mute'],['b',1,195,22,150,42,'Steuer sinkt direkt','green'],
+ ['o',2,70,118,30,'gold','20 %'],['t',2,70,166,'Handwerker',11,'ink'],['t',2,70,182,'max. 1.200 €',10,'mute'],
+ ['o',3,290,118,30,'green','20 %'],['t',3,290,166,'Haushaltshilfe',11,'ink'],['t',3,290,182,'max. 4.000 €',10,'mute'],
+ ['p',4,180,208,'nur Arbeit, kein Material','red'],
+ ['p',5,180,118,'Nebenkosten prüfen','blue']],
+ box:['Steuerermäßigung für Arbeiten im und am Haushalt.','Rechnung + Überweisung. In ELSTER: Anlage Haushaltsnahe Aufwendungen.','20 % der Arbeitskosten werden direkt von der Steuer abgezogen.','Lass auf der Rechnung Arbeitskosten und Material getrennt ausweisen.'],
+ merk:'20 % der Arbeitskosten direkt von der Steuer – nur mit Überweisung.'},
+
+{id:'k1',a:'k',t:'Die sechs Steuerklassen',sub:'Wer hat welche Klasse?',
+ steps:['Die Steuerklasse bestimmt, wie viel Lohnsteuer jeden Monat abgezogen wird – nicht, wie viel Steuer du am Ende zahlst.',
+ 'Klasse I: ledig, geschieden oder verwitwet. Klasse II: alleinerziehend.',
+ 'Klassen III, IV und V: verheiratet oder in eingetragener Lebenspartnerschaft.',
+ 'Klasse VI: für einen zweiten oder weiteren Job. Hier wird am meisten abgezogen.'],
+ sc:[['t',1,180,18,'Steuerklasse = monatlicher Abzug',11,'mute'],
+ ['b',2,15,30,105,82,'!I|ledig','blue'],['b',2,128,30,105,82,'!II|alleinerziehend','blue'],
+ ['b',3,241,30,105,82,'!III|verheiratet|mehr Lohn','green'],['b',3,15,122,105,82,'!IV|verheiratet|ähnlich','green'],['b',3,128,122,105,82,'!V|verheiratet|weniger Lohn','green'],
+ ['b',4,241,122,105,82,'!VI|Zweitjob','red']],
+ box:['Eine Einstufung, die den monatlichen Lohnsteuer-Abzug regelt.','Deine Klasse steht auf der Gehaltsabrechnung.','Die Jahressteuer hängt vom Einkommen ab, nicht von der Klasse.','Falsche Klasse? Zu viel gezahlte Lohnsteuer holst du über die Steuererklärung zurück.'],
+ merk:'Die Steuerklasse regelt nur den Monatsabzug – abgerechnet wird am Jahresende.'},
+{id:'k2',a:'k',t:'Ehepaare: III/V oder IV/IV?',sub:'Welche Kombination passt?',
+ steps:['IV/IV passt, wenn beide ungefähr gleich viel verdienen.',
+ 'III/V passt, wenn einer deutlich mehr verdient: Er nimmt III mit wenig Abzug, der andere V mit viel Abzug.',
+ 'Bei III/V ist die Steuererklärung Pflicht, weil die Abzüge oft nicht genau passen.',
+ 'Am Ende zahlt ihr als Paar dieselbe Steuer – egal welche Klassen. Nur der Monatslohn verteilt sich anders.',
+ 'Achtung: Elterngeld oder Arbeitslosengeld richten sich nach dem Netto. Die Steuerklasse kann sie verändern.'],
+ sc:[['t',1,90,22,'ähnlich viel',11,'mute'],['r',1,40,185,46,80,'blue','IV',''],['r',1,96,185,46,80,'blue','IV',''],
+ ['t',2,270,22,'großer Unterschied',11,'mute'],['r',2,220,185,46,108,'green','III',''],['r',2,276,185,46,40,'gold','V',''],
+ ['p',3,270,206,'III/V: Erklärung Pflicht','red'],
+ ['p',4,90,206,'Jahressteuer gleich','cyan'],
+ ['p',5,180,44,'Elterngeld beachten','gold']],
+ box:['Verheiratete wählen zwischen IV/IV, III/V oder IV mit Faktor.','Vergleicht beide Bruttolöhne. Großer Unterschied → III/V prüfen.','Mehr Netto im Monat bedeutet nicht weniger Steuer im Jahr.','Plant ihr Elternzeit? Lasst euch vorher zur Steuerklasse beraten.'],
+ merk:'Gleich viel Lohn: IV/IV. Großer Unterschied: III/V – dann ist die Erklärung Pflicht.'},
+{id:'k3',a:'k',t:'Steuerklasse wechseln',sub:'Nach Hochzeit, Trennung oder Kind',
+ steps:['Nach der Hochzeit kommt ihr automatisch in die Steuerklassen IV/IV.',
+ 'Wechseln könnt ihr in ELSTER mit dem Antrag auf Steuerklassenwechsel bei Ehegatten.',
+ 'Der Wechsel ist mehrmals im Jahr möglich.',
+ 'Der Wechsel gilt ab dem Monat nach dem Antrag.',
+ 'Alleinerziehende beantragen Steuerklasse II. Dazu gehört ein Entlastungsbetrag von 4.260 Euro, plus 240 Euro für jedes weitere Kind.'],
+ sc:[['b',1,15,90,80,40,'Hochzeit','blue'],['a',1,97,110,144,110,'mute'],['p',1,215,110,'IV / IV automatisch','green'],
+ ['b',2,125,20,110,40,'ELSTER|Antrag','gold'],['a',2,180,62,200,96,'mute'],
+ ['p',3,110,160,'mehrmals im Jahr','blue'],
+ ['p',4,270,160,'ab Folgemonat','green'],
+ ['p',5,180,200,'Klasse II: 4.260 € Entlastung','cyan']],
+ box:['Ein Antrag, mit dem Ehepaare ihre Steuerklassen ändern.','In ELSTER: Formulare → Antrag auf Steuerklassenwechsel.','Ändert nur den Monatsabzug. Die Jahressteuer bleibt gleich.','Vor Elterngeld oder Arbeitslosigkeit rechtzeitig wechseln – Fristen beachten.'],
+ merk:'Wechsel in ELSTER beantragen – er gilt ab dem Folgemonat.'}
+];
+
+/* Quiz: q, o (Antworten), r (richtige), e (Erklärung), l (Lektion), p (Bild = Szene einer Lektion) */
+const Q=[
+ {q:'Warum bekommen viele Arbeitnehmer Geld vom Finanzamt zurück?',o:['Weil die Lohnsteuer nur geschätzt ist','Weil jeder 1.000 € Bonus bekommt','Weil ELSTER Geld verschenkt','Weil der Arbeitgeber doppelt zahlt'],r:0,e:'Der monatliche Abzug kennt deine Ausgaben nicht. Die Erklärung rechnet genau ab.',l:'g1'},
+ {q:'Ab welchem Betrag an Nebeneinkünften ist die Steuererklärung Pflicht?',o:['über 100 €','über 410 €','über 1.230 €','über 12.348 €'],r:1,e:'Nebeneinkünfte über 410 € im Jahr machen die Erklärung zur Pflicht.',l:'g2'},
+ {q:'Welche Steuerklassen-Kombination macht die Erklärung zur Pflicht?',o:['I','II','III/V','IV/IV ohne Faktor'],r:2,e:'Bei III/V passen die Abzüge oft nicht genau. Deshalb ist die Erklärung Pflicht.',l:'g2'},
+ {q:'Wie viele Jahre hast du für eine freiwillige Steuererklärung Zeit?',o:['1 Jahr','2 Jahre','4 Jahre','10 Jahre'],r:2,e:'Freiwillig hast du vier Jahre Zeit. Für 2022 also bis 31.12.2026.',l:'g3'},
+ {q:'Wie hoch ist der Grundfreibetrag 2026?',o:['10.908 €','12.096 €','12.348 €','14.000 €'],r:2,e:'2026: 12.348 €. 2025 waren es 12.096 €.',l:'g4'},
+ {q:'Wie hoch ist der Eingangssteuersatz direkt über dem Grundfreibetrag?',o:['5 %','14 %','25 %','42 %'],r:1,e:'Der Satz beginnt bei 14 % und steigt dann langsam an.',l:'g4'},
+ {q:'Was brauchst du, um dich bei ELSTER zu registrieren?',o:['Steuer-ID und E-Mail-Adresse','Nur den Personalausweis','Eine Kreditkarte','Einen Steuerberater'],r:0,e:'Steuer-ID und E-Mail. Danach kommen Codes per Mail und Brief.',l:'e1'},
+ {q:'In welcher Anlage tragen Arbeitnehmer Lohn und Werbungskosten ein?',o:['Anlage Kind','Anlage N','Anlage V','Anlage KAP'],r:1,e:'Anlage N steht für „nichtselbständige Arbeit“.',l:'e2'},
+ {q:'Was macht der Belegabruf in ELSTER?',o:['Er zahlt die Erstattung sofort aus','Er übernimmt Daten, die das Finanzamt schon hat','Er schickt Belege per Post','Er ersetzt die Steuererklärung'],r:1,e:'Lohn, Lohnsteuer und Versicherungen kannst du abrufen und übernehmen.',l:'e3'},
+ {q:'Bis wann muss die Pflicht-Erklärung für 2026 (ohne Berater) abgegeben werden?',o:['31.05.2027','31.07.2027','02.08.2027','31.12.2027'],r:2,e:'Der 31.07.2027 ist ein Samstag. Deshalb gilt Montag, der 02.08.2027.',l:'e4'},
+ {q:'Wie lange hast du Zeit für einen Einspruch gegen den Steuerbescheid?',o:['1 Woche','1 Monat','3 Monate','1 Jahr'],r:1,e:'Einen Monat ab Bekanntgabe. Der Bescheid gilt 4 Tage nach dem Absenden als bekannt gegeben.',l:'e5'},
+ {q:'Wie hoch ist die Werbungskostenpauschale für Arbeitnehmer?',o:['36 €','600 €','1.230 €','1.260 €'],r:2,e:'1.230 € zieht das Finanzamt automatisch ab – ohne Belege.',l:'w1'},
+ {q:'Rechne: 20 km Arbeitsweg, 200 Arbeitstage, Jahr 2026. Wie hoch ist die Pendlerpauschale?',o:['1.200 €','1.520 €','3.040 €','760 €'],r:1,e:'20 × 200 × 0,38 € = 1.520 €.',l:'w2'},
+ {q:'Rechne: 30 km Arbeitsweg, 200 Tage, Jahr 2025. Wie hoch ist die Pendlerpauschale?',o:['1.800 €','2.280 €','1.960 €','1.520 €'],r:2,e:'Pro Tag: 20 × 0,30 € + 10 × 0,38 € = 9,80 €. Mal 200 Tage = 1.960 €.',l:'w2'},
+ {q:'Welche Strecke zählt bei der Pendlerpauschale?',o:['Hin und zurück','Nur die einfache Strecke','Die tatsächlich gefahrene Strecke mit Umwegen','Nur Strecken über 20 km'],r:1,e:'Es zählt nur die einfache Entfernung zwischen Wohnung und Arbeit.',l:'w2'},
+ {q:'Rechne: 150 Homeoffice-Tage. Wie hoch ist die Homeoffice-Pauschale?',o:['600 €','900 €','1.260 €','1.500 €'],r:1,e:'150 × 6 € = 900 €. Höchstens wären 1.260 € möglich.',l:'w3'},
+ {q:'Wie viel Homeoffice-Pauschale gibt es höchstens im Jahr?',o:['600 €','1.230 €','1.260 €','2.000 €'],r:2,e:'6 € × 210 Tage = 1.260 €.',l:'w3'},
+ {q:'Bis zu welchem Preis (mit MwSt.) setzt du ein Arbeitsmittel sofort ab?',o:['250 €','800 €','952 €','1.500 €'],r:2,e:'Bis 952 € brutto (800 € netto) im Kaufjahr. Computer und Software immer sofort.',l:'w4'},
+ {q:'Welcher Betrag wird für Kontoführung meist ohne Nachweis anerkannt?',o:['5 €','16 €','36 €','110 €'],r:1,e:'16 € pauschal – das Finanzamt akzeptiert es in der Regel ohne Beleg.',l:'w5'},
+ {q:'Wie hoch ist die Sonderausgaben-Pauschale für Alleinstehende?',o:['16 €','36 €','72 €','300 €'],r:1,e:'36 € für Alleinstehende, 72 € für Ehepaare.',l:'s1'},
+ {q:'Bis zu welchem Betrag pro Spende reicht der Kontoauszug als Nachweis?',o:['50 €','100 €','300 €','1.000 €'],r:2,e:'Bis 300 € reicht der Kontoauszug, darüber brauchst du eine Zuwendungsbestätigung.',l:'s2'},
+ {q:'Wie viel Prozent der Kinderbetreuungskosten zählen seit 2025?',o:['50 %','2/3','80 %','100 %'],r:2,e:'80 % der Kosten, höchstens 4.800 € pro Kind und Jahr.',l:'s3'},
+ {q:'Was zählt bei außergewöhnlichen Belastungen erst über einer Grenze?',o:['Die zumutbare Belastung','Die Pendlerpauschale','Die Kirchensteuer','Der Grundfreibetrag'],r:0,e:'Einen Teil (1–7 % des Einkommens) musst du selbst tragen.',l:'s4'},
+ {q:'Rechne: Handwerker-Rechnung mit 2.000 € Arbeitskosten. Um wie viel sinkt deine Steuer?',o:['200 €','400 €','1.200 €','2.000 €'],r:1,e:'20 % von 2.000 € = 400 € direkt weniger Steuer.',l:'s5'},
+ {q:'Was zählt bei Handwerkerkosten NICHT?',o:['Arbeitskosten','Fahrtkosten','Material','Maschinenkosten'],r:2,e:'Nur Arbeit, Fahrt und Maschinen zählen – Material nicht.',l:'s5'},
+ {q:'Welche Steuerklasse hast du bei einem Zweitjob?',o:['I','II','V','VI'],r:3,e:'Für den zweiten Job gilt Steuerklasse VI mit dem höchsten Abzug.',l:'k1'},
+ {q:'Welche Steuerklasse ist für Alleinerziehende?',o:['I','II','III','IV'],r:1,e:'Klasse II mit Entlastungsbetrag von 4.260 €.',l:'k1'},
+ {q:'Ändert die Steuerklasse die Jahressteuer eines Ehepaars?',o:['Ja, III/V spart immer Steuer','Nein, nur den Monatsabzug','Ja, IV/IV ist immer billiger','Nur bei Kindern'],r:1,e:'Die Jahressteuer ist gleich. Nur der monatliche Abzug verteilt sich anders.',l:'k2'},
+ {q:'Ab wann gilt ein Steuerklassenwechsel?',o:['Sofort am selben Tag','Ab dem Folgemonat','Erst im nächsten Jahr','Nach 6 Monaten'],r:1,e:'Der Wechsel gilt ab dem Monat nach dem Antrag.',l:'k3'},
+ {q:'Was zeigt diese Grafik?',p:'w2',o:['Pendlerpauschale','Grundfreibetrag','Kinderbetreuung','Steuerklassen'],r:0,e:'Zuhause → Arbeit, Kilometer × Tage × Satz: die Pendlerpauschale.',l:'w2'},
+ {q:'Was zeigt diese Grafik?',p:'k1',o:['Fristen','Die sechs Steuerklassen','ELSTER-Konto','Spenden'],r:1,e:'Sechs Kacheln von I bis VI: die Steuerklassen.',l:'k1'},
+ {q:'Was zeigt diese Grafik?',p:'e4',o:['Abgabefristen','Homeoffice','Handwerker','Belegabruf'],r:0,e:'Eine Zeitleiste mit Daten: die Abgabefristen.',l:'e4'},
+ {q:'Was zeigt diese Grafik?',p:'s4',o:['Werbungskosten','Außergewöhnliche Belastungen','Grundfreibetrag','Spenden'],r:1,e:'Ein Teil der Kosten ist „selbst tragen“: die zumutbare Belastung bei außergewöhnlichen Belastungen.',l:'s4'}
+];
+
+/* ---------- Speicher ---------- */
+const KEY='steuerhelfer-v1';
+let S={seen:{},best:0,theme:'auto'};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Theme ---------- */
+const applyTheme=()=>{const r=document.documentElement;if(S.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.theme);
+ document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===S.theme))};
+document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme()});
+applyTheme();
+
+/* ---------- Helfer ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=c=>`var(--${c||'ink'})`;
+const area=k=>AREAS.find(a=>a.k===k);
+const les=id=>L.find(x=>x.id===id);
+const inArea=k=>L.filter(x=>x.a===k);
+const eur=n=>Math.round(n).toLocaleString('de-DE')+' €';
+const pw=t=>t.length*6.3+20;
+
+/* ---------- Szene zeichnen ---------- */
+function drawEl(e){
+ const k=e[0];let h='';
+ if(k==='p'){const[,,x,y,t,c]=e,w=pw(t);h=`<rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" style="fill:color-mix(in srgb,${C(c)} 20%,var(--panel));stroke:${C(c)}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" style="stroke:none">${esc(t)}</text>`}
+ else if(k==='b'){const[,,x,y,w,hh,t,c]=e,ls=t.split('|');const lh=ls.map(s=>s[0]==='!'?26:15),tot=lh.reduce((a,b)=>a+b,0);let yy=y+hh/2-tot/2;
+  h=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="10" style="fill:color-mix(in srgb,${C(c)} 13%,var(--panel));stroke:${C(c)}" stroke-width="1.5"/>`;
+  ls.forEach((s,i)=>{const big=s[0]==='!';yy+=lh[i];h+=`<text x="${x+w/2}" y="${yy-(big?6:4)}" text-anchor="middle" font-size="${big?22:12}" font-weight="${big||i===0?700:400}" ${big?'font-family="JetBrains Mono,monospace"':''} fill="${big?C(c):(i===0?'var(--ink)':'var(--mute)')}" style="stroke:none">${esc(big?s.slice(1):s)}</text>`})}
+ else if(k==='t'){const[,,x,y,t,sz=12,c='ink',an='middle',wt=500]=e;h=`<text x="${x}" y="${y}" text-anchor="${an}" font-size="${sz}" font-weight="${wt}" fill="${C(c)}">${esc(t)}</text>`}
+ else if(k==='a'||k==='l'){const[,,x1,y1,x2,y2,c,dash]=e;h=`<path class="dr" d="M${x1} ${y1}L${x2} ${y2}" pathLength="1" stroke-dasharray="1" stroke="${C(c)}" stroke-width="${k==='l'?2:2.2}" fill="none"/>`;
+  if(dash)h=`<path class="dr" d="M${x1} ${y1}L${x2} ${y2}" pathLength="1" stroke-dasharray="1" stroke="${C(c)}" stroke-width="2" fill="none" opacity=".25"/><path d="M${x1} ${y1}L${x2} ${y2}" class="dash" stroke="${C(c)}" stroke-width="2" stroke-dasharray="5 4" fill="none"/>`;
+  if(k==='a'){const an=Math.atan2(y2-y1,x2-x1),s=8,p=(d)=>`${x2-s*Math.cos(an+d)},${y2-s*Math.sin(an+d)}`;h+=`<polygon class="hd" points="${x2},${y2} ${p(.45)} ${p(-.45)}" fill="${C(c)}"/>`}}
+ else if(k==='r'){const[,,x,base,w,hh,c,top,bot]=e;h=`<rect class="gr" x="${x}" y="${base-hh}" width="${w}" height="${hh}" rx="5" style="fill:color-mix(in srgb,${C(c)} 75%,transparent)"/>`+(top?`<text class="lb" x="${x+w/2}" y="${base-hh-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${esc(top)}</text>`:'')+(bot?`<text class="lb" x="${x+w/2}" y="${base+14}" text-anchor="middle" font-size="10.5" fill="var(--mute)">${esc(bot)}</text>`:'')}
+ else if(k==='o'){const[,,x,y,r,c,t]=e;h=`<circle cx="${x}" cy="${y}" r="${r}" style="fill:color-mix(in srgb,${C(c)} 16%,var(--panel));stroke:${C(c)}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="${t.length>5?10:14}" font-weight="700" font-family="JetBrains Mono,monospace" fill="${C(c)}" style="stroke:none">${esc(t)}</text>`}
+ else if(k==='v'){const[,,x,y,c]=e;h=`<circle cx="${x}" cy="${y}" r="9" fill="${C(c)}"/><path d="M${x-4} ${y}l3 3 5-6" stroke="var(--panel)" stroke-width="2.2" fill="none"/>`}
+ else if(k==='d'){const[,,x,y,c]=e;h=`<circle cx="${x}" cy="${y}" r="6" fill="${C(c)}" stroke="var(--panel)" stroke-width="2"/>`}
+ return h;
+}
+const sceneSVG=sc=>`<svg viewBox="0 0 360 220" role="img" aria-hidden="true">${sc.map((e,i)=>`<g class="e" data-k="${e[0]}">${drawEl(e)}</g>`).join('')}</svg>`;
+
+/* ---------- Player ---------- */
+const STEP=5,FADE=.6;
+let P=null;
+function stopPlayer(){if(P){cancelAnimationFrame(P.raf);P=null}}
+function setupPlayer(l){
+ stopPlayer();
+ const svg=document.querySelector('#stage svg'),nodes=[...svg.querySelectorAll('g.e')];
+ const cnt={};const times=l.sc.map(e=>{const s=e[1];cnt[s]=(cnt[s]||0);const t=(s-1)*STEP+.3+cnt[s]*.65;cnt[s]++;return t});
+ const n=l.steps.length,total=n*STEP;
+ P={t:0,playing:true,speed:1,last:0,raf:0,l,n,total};
+ const rng=document.getElementById('rng'),cap=document.getElementById('capT'),capN=document.getElementById('capN'),pb=document.getElementById('pp'),stp=[...document.querySelectorAll('.steps button')];
+ rng.max=total;
+ const render=()=>{const t=P.t;
+  nodes.forEach((g,i)=>{const p=Math.max(0,Math.min(1,(t-times[i])/FADE)),k=l.sc[i][0];
+   if(k==='a'||k==='l'){g.style.opacity=p>0?1:0;const d=g.querySelector('.dr');if(d)d.style.strokeDashoffset=1-p;const hd=g.querySelector('.hd');if(hd)hd.style.opacity=p>.85?1:0;const ds=g.querySelector('.dash');if(ds)ds.style.opacity=p}
+   else if(k==='r'){const r=g.querySelector('.gr');r.style.transformBox='fill-box';r.style.transformOrigin='50% 100%';r.style.transform=`scaleY(${p})`;g.querySelectorAll('.lb').forEach(x=>x.style.opacity=p)}
+   else{g.style.opacity=p;g.style.transform=`translateY(${(1-p)*6}px)`}});
+  const si=Math.min(n-1,Math.floor(t/STEP));
+  if(P.si!==si){P.si=si;cap.textContent=l.steps[si];capN.textContent=`SCHRITT ${si+1} / ${n}`;stp.forEach((b,i)=>b.setAttribute('aria-pressed',i===si))}
+  rng.value=t;pb.textContent=P.playing?'❚❚ Pause':'▶ Abspielen';pb.setAttribute('aria-label',P.playing?'Pause':'Abspielen')};
+ const loop=(ts)=>{if(!P)return;if(P.playing){const dt=P.last?(ts-P.last)/1000:0;P.t=Math.min(total,P.t+dt*P.speed);if(P.t>=total){P.playing=false;markSeen(l.id)}}P.last=ts;render();P.raf=requestAnimationFrame(loop)};
+ P.render=render;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){P.t=STEP-.01;P.playing=false}
+ pb.onclick=()=>{if(P.t>=total)P.t=0;P.playing=!P.playing;P.last=0};
+ document.getElementById('rs').onclick=()=>{P.t=0;P.playing=true;P.last=0};
+ rng.oninput=()=>{P.t=+rng.value;P.last=0};
+ document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{P.speed=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ stp.forEach((b,i)=>b.onclick=()=>{P.t=P.playing?i*STEP:(i+1)*STEP-.01;P.last=0});
+ P.raf=requestAnimationFrame(loop);
+}
+function markSeen(id){if(!S.seen[id]){S.seen[id]=true;save();sideRender()}}
+
+/* ---------- Ansichten ---------- */
+const app=document.getElementById('app');
+const WARN=`<div class="warn" role="note"><span class="sym">!</span><div><b>Keine Steuerberatung</b>Diese App erklärt Grundlagen in einfacher Sprache. Sie ersetzt keine Beratung. Für deinen Einzelfall: Finanzamt, Lohnsteuerhilfeverein oder Steuerberater fragen. Alle Angaben ohne Gewähr.</div></div>`;
+const FOOT=`<div class="foot">Steuer-Helfer für Einsteiger · Stand der Werte: Dezember 2026 · Keine Steuerberatung, alle Angaben ohne Gewähr.</div>`;
+
+function vStart(){
+ const tiles=AREAS.map(a=>{const ls=inArea(a.k),s=ls.filter(x=>S.seen[x.id]).length;
+  return `<a class="tile" href="#bereich-${a.k}" style="--ac:${C(a.c)}">${ic(a.ic)}<h3>${esc(a.name)}</h3><p>${esc(a.d)}</p><span class="cnt">${s}/${ls.length} gesehen</span><span class="bar"><i style="width:${s/ls.length*100}%"></i></span></a>`}).join('');
+ const seenAll=Object.keys(S.seen).length;
+ app.innerHTML=`<section class="hero"><h1>Steuer-Helfer für Einsteiger</h1><p>Die Steuererklärung in Deutschland Schritt für Schritt – in einfacher Sprache, mit kleinen Lern-Videos, Quiz und Rechner. ${seenAll}/${L.length} Lektionen gesehen.</p>${WARN}</section>
+ <div class="bento">${tiles}
+ <a class="tile" href="#quiz" style="--ac:var(--purple)">${ic('quiz')}<h3>Quiz</h3><p>10 zufällige Fragen, auch Rechenaufgaben.</p><span class="cnt">Bestwert: ${S.best}/10</span></a>
+ <a class="tile wide" href="#rechner" style="--ac:var(--green)">${ic('calc')}<h3>Erstattungs-Rechner</h3><p>Grobe Schätzung: Wie viel könnte ich zurückbekommen? Pendeln, Homeoffice, Arbeitsmittel, Spenden, Handwerker.</p><span class="cnt">2025 und 2026</span></a></div>
+ <section class="sec"><div class="card" style="--ac:var(--blue);max-width:760px"><small>MEHR RECHNEN</small><h3>Genauer schätzen mit dem Steuer-Kompass</h3><p>Du willst deine Steuer Schritt für Schritt genauer durchrechnen, auch für Paare und mit Vermietung? Dafür gibt es unsere zweite App: <a href="https://steuer.kompassapps.de">steuer.kompassapps.de</a></p></div></section>
+ <section class="sec"><h2>Wichtige Zahlen 2025 und 2026</h2><div class="scroll"><table>
+ <thead><tr><th>Was</th><th>2025</th><th>2026</th></tr></thead><tbody>
+ <tr><td>Grundfreibetrag (allein)</td><td class="n">12.096 €</td><td class="n">12.348 €</td></tr>
+ <tr><td>Werbungskostenpauschale</td><td class="n">1.230 €</td><td class="n">1.230 €</td></tr>
+ <tr><td>Pendlerpauschale je km</td><td>0,30 € bis km 20,<br>0,38 € ab km 21</td><td class="n">0,38 € ab km 1</td></tr>
+ <tr><td>Homeoffice-Pauschale</td><td>6 €/Tag, max. 1.260 €</td><td>6 €/Tag, max. 1.260 €</td></tr>
+ <tr><td>Sonderausgaben-Pauschale</td><td class="n">36 € / 72 €</td><td class="n">36 € / 72 €</td></tr>
+ <tr><td>Arbeitsmittel sofort absetzbar</td><td class="n">bis 952 €</td><td class="n">bis 952 €</td></tr>
+ <tr><td>Abgabefrist (ohne Berater)</td><td class="n">31.07.2026</td><td class="n">02.08.2027</td></tr>
+ </tbody></table></div></section>
+ <section class="sec"><h2>Quellen</h2><ul class="src">
+ <li><a href="https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/02/Inhalte/Kapitel-2-Analysen/2-5-wichtigste-steuerliche-aenderungen-2026.html">Bundesfinanzministerium, Monatsbericht Februar 2026</a> – Grundfreibetrag 2026, Entfernungspauschale ab 2026</li>
+ <li><a href="https://www.igmetall.de/service/ratgeber/das-aendert-sich-im-neuen-jahr-fuer-beschaeftigte">IG Metall: Das ändert sich 2026</a> – 38 Cent ab dem ersten Kilometer</li>
+ <li><a href="https://www.igmetall.de/service/ratgeber/steuererklaerung">IG Metall: Ratgeber Steuererklärung 2025</a> – Werbungskostenpauschale, Homeoffice-Pauschale</li>
+ <li><a href="https://finanztip.de/freibetraege-pauschbetraege/">Finanztip: Freibeträge und Pauschbeträge</a> – Überblick der Pauschalen</li>
+ <li><a href="https://www.gesetze-im-internet.de/estg/__32a.html">§ 32a Einkommensteuergesetz</a> – Steuertarif (Grundlage des Rechners)</li>
+ <li><a href="https://www.elster.de">elster.de</a> – offizielles Steuerportal</li></ul></section>${FOOT}`;
+}
+function vArea(k){
+ const a=area(k);if(!a)return vStart();
+ app.innerHTML=`<a class="back" href="#start">← Startseite</a><div class="ahead" style="--ac:${C(a.c)}">${ic(a.ic)}<h1>${esc(a.name)}</h1></div><p style="color:var(--mute);margin:0">${esc(a.d)}</p>
+ <div class="cards">${inArea(k).map((l,i)=>`<a class="card" style="--ac:${C(a.c)}" href="#lektion-${l.id}">${S.seen[l.id]?'<span class="ok">✓</span>':''}<small>LEKTION ${i+1}</small><h3>${esc(l.t)}</h3><p>${esc(l.sub)}</p></a>`).join('')}</div>${FOOT}`;
+}
+function vLesson(id){
+ const l=les(id);if(!l)return vStart();
+ const a=area(l.a),list=inArea(l.a),i=list.indexOf(l),all=L.indexOf(l),prev=L[all-1],next=L[all+1];
+ const ib=[['Was ist das?','blue'],['So geht’s','green'],['Was bedeutet es?','gold'],['Tipp','red']];
+ app.innerHTML=`<div style="--ac:${C(a.c)}"><a class="back" href="#bereich-${a.k}">← ${esc(a.name)}</a>
+ <div class="ahead"><div><small class="mono" style="color:var(--ac);font-weight:700;font-size:12px">LEKTION ${i+1} / ${list.length}</small><h1>${esc(l.t)}</h1></div></div>
+ <div class="lwrap"><div><div class="stage" id="stage">${sceneSVG(l.sc)}</div>
+ <div class="ctl"><button id="pp">▶ Abspielen</button><button id="rs" aria-label="Neustart">↺</button><input type="range" id="rng" min="0" step="0.01" aria-label="Spulen">
+ <span class="steps" style="display:flex;gap:6px"><button class="chip" data-sp=".5" aria-pressed="false">½×</button><button class="chip" data-sp="1" aria-pressed="true">1×</button><button class="chip" data-sp="2" aria-pressed="false">2×</button></span></div>
+ <div class="ctl steps">${l.steps.map((s,j)=>`<button aria-label="Schritt ${j+1}">${j+1}</button>`).join('')}</div></div>
+ <div><div class="cap" aria-live="polite"><small id="capN">SCHRITT 1 / ${l.steps.length}</small><p id="capT">${esc(l.steps[0])}</p></div>
+ <div class="merk" style="margin-top:12px"><span>MERKSATZ</span>${esc(l.merk)}</div>
+ <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Alle Schritte als Text</summary><ol>${l.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details></div></div>
+ <div class="info" style="margin-top:16px">${ib.map((b,j)=>`<div class="ib" style="--c:${C(b[1])}"><b>${b[0]}</b>${esc(l.box[j])}</div>`).join('')}</div>
+ <div class="nav2">${prev?`<a class="btn ghost" href="#lektion-${prev.id}">← ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="btn" href="#lektion-${next.id}">${esc(next.t)} →</a>`:`<a class="btn" href="#quiz">Zum Quiz →</a>`}</div></div>${FOOT}`;
+ // Schritt-Knöpfe (nicht die Tempo-Knöpfe) für den Player markieren
+ document.querySelectorAll('.ctl.steps button').forEach(b=>b.classList.add('chip'));
+ document.querySelectorAll('.steps button[data-sp]').forEach(b=>b.parentElement.classList.remove('steps'));
+ setupPlayer(l);
+}
+
+/* ---------- Quiz ---------- */
+let QZ=null;
+function vQuiz(){
+ const pool=[...Q].sort(()=>Math.random()-.5).slice(0,10);
+ QZ={list:pool,i:0,ok:0,wrong:[]};qRender();
+}
+function qRender(){
+ const z=QZ;
+ if(z.i>=z.list.length){
+  if(z.ok>S.best){S.best=z.ok;save()}
+  const rep=[...new Set(z.wrong)].map(les);
+  app.innerHTML=`<a class="back" href="#start">← Startseite</a><div class="qbox" style="margin-top:14px;--ac:var(--purple)"><small class="mono" style="color:var(--purple);font-weight:700">ERGEBNIS</small><h2 style="font-size:28px">${z.ok} von ${z.list.length} richtig</h2><p>Bestwert: ${S.best}/10</p>
+  ${rep.length?`<p><b>Zum Wiederholen:</b></p><ul>${rep.map(l=>`<li><a href="#lektion-${l.id}">${esc(l.t)}</a></li>`).join('')}</ul>`:'<p>Alles richtig – stark!</p>'}
+  <button class="btn" id="again">Neues Quiz</button></div>${FOOT}`;
+  document.getElementById('again').onclick=vQuiz;return}
+ const q=z.list[z.i];
+ const order=q.o.map((t,i)=>i).sort(()=>Math.random()-.5);
+ app.innerHTML=`<a class="back" href="#start">← Startseite</a><div class="qbox" style="margin-top:14px;--ac:var(--purple)"><small class="mono" style="color:var(--purple);font-weight:700">FRAGE ${z.i+1} / ${z.list.length} · ${z.ok} richtig</small>
+ ${q.p?`<div class="stage qstage">${sceneSVG(les(q.p).sc)}</div>`:''}
+ <h2>${esc(q.q)}</h2><div id="opts">${order.map(i=>`<button class="opt" data-i="${i}">${esc(q.o[i])}</button>`).join('')}</div><div id="fb"></div></div>${FOOT}`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i,ok=i===q.r;if(ok)z.ok++;else z.wrong.push(q.l);
+  document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.r)x.classList.add('r')});if(!ok)b.classList.add('f');
+  document.getElementById('fb').innerHTML=`<div class="fb"><b>${ok?'Richtig!':'Leider falsch.'}</b> ${esc(q.e)}<div class="nav2" style="margin-top:10px"><a class="btn ghost" href="#lektion-${q.l}">Zur Lektion</a><button class="btn" id="nx">${z.i+1<z.list.length?'Nächste Frage →':'Ergebnis →'}</button></div></div>`;
+  document.getElementById('nx').onclick=()=>{z.i++;qRender();window.scrollTo(0,0)};
+ });
+}
+
+/* ---------- Rechner ---------- */
+function est(zvE,year){ // § 32a EStG, Grundtabelle
+ const x=Math.floor(Math.max(0,zvE));let t=0;
+ if(year===2025){if(x<=12096)t=0;else if(x<=17443){const y=(x-12096)/1e4;t=(932.3*y+1400)*y}else if(x<=68480){const z=(x-17443)/1e4;t=(176.64*z+2397)*z+1015.13}else if(x<=277825)t=.42*x-10911.92;else t=.45*x-19246.67}
+ else{if(x<=12348)t=0;else if(x<=17799){const y=(x-12348)/1e4;t=(914.51*y+1400)*y}else if(x<=69878){const z=(x-17799)/1e4;t=(173.1*z+2397)*z+1034.87}else if(x<=277825)t=.42*x-11135.63;else t=.45*x-19470.38}
+ return Math.floor(t);
+}
+const RF=[['jahr','Steuerjahr','',null],['brutto','Brutto-Jahreslohn','€',42000],['km','Arbeitsweg (einfach)','km',18],['tage','Tage im Büro','Tage',140],['ho','Homeoffice-Tage','Tage',80],['am','Arbeitsmittel','€',450],['sonst','Weitere Werbungskosten','€',120],['spenden','Spenden + Kirchensteuer','€',200],['hw','Handwerker: Arbeitskosten','€',600]];
+let RV={jahr:2026};RF.forEach(f=>{if(f[3]!=null)RV[f[0]]=f[3]});
+function vRechner(){
+ app.innerHTML=`<a class="back" href="#start">← Startseite</a><div class="ahead" style="--ac:var(--green)">${ic('calc')}<h1>Erstattungs-Rechner</h1></div>
+ <p style="color:var(--mute);margin:0 0 12px">Grobe Schätzung für Arbeitnehmer ohne Nebeneinkünfte, Steuerklasse I. Beispielwerte sind schon eingetragen – ändere sie einfach.</p>
+ <div class="rech"><form class="form" id="rf" onsubmit="return false">${RF.map(f=>f[0]==='jahr'?`<label for="r-jahr">Steuerjahr<select id="r-jahr"><option value="2026"${RV.jahr===2026?' selected':''}>2026</option><option value="2025"${RV.jahr===2025?' selected':''}>2025</option></select></label>`:`<label for="r-${f[0]}">${f[1]} <span>in ${f[2]}</span><input id="r-${f[0]}" type="number" inputmode="decimal" min="0" step="1" value="${RV[f[0]]}"></label>`).join('')}
+ <button type="button" class="btn ghost" id="rreset" style="grid-column:1/-1;justify-content:center">Beispielwerte zurücksetzen</button></form>
+ <div class="res" id="res"></div></div><div id="rbar"><span>Geschätzte Erstattung</span><b id="rbarv"></b></div>
+ <div style="margin-top:16px">${WARN}</div>${FOOT}`;
+ const upd=()=>{RF.forEach(f=>{const el=document.getElementById('r-'+f[0]);RV[f[0]]=f[0]==='jahr'?+el.value:Math.max(0,+el.value||0)});rCalc()};
+ document.getElementById('rf').oninput=upd;
+ document.getElementById('rreset').onclick=()=>{RF.forEach(f=>{if(f[3]!=null){RV[f[0]]=f[3];document.getElementById('r-'+f[0]).value=f[3]}});upd()};
+ rCalc();
+}
+function rCalc(){
+ const v=RV,y=v.jahr;
+ const pend=y===2025?v.tage*(Math.min(v.km,20)*.30+Math.max(v.km-20,0)*.38):v.tage*v.km*.38;
+ const ho=Math.min(v.ho*6,1260);
+ const wk=pend+ho+v.am+v.sonst,wkUse=Math.max(wk,1230);
+ const vors=.2*Math.min(v.brutto,70000); // grob: Renten-, Kranken-, Pflegeversicherung
+ const z0=v.brutto-1230-36-vors, z1=v.brutto-wkUse-Math.max(36,v.spenden)-vors;
+ const diff=Math.max(0,est(z0,y)-est(z1,y));
+ const hw=.2*Math.min(v.hw,6000);
+ const sum=diff+hw;
+ const gs=Math.round((est(z0,y)-est(z0-100,y)));
+ const mx=Math.max(wk,1230)*1.1;
+ const parts=[['Pendeln',pend,'gold'],['Homeoffice',ho,'blue'],['Arbeitsmittel',v.am,'cyan'],['Weitere',v.sonst,'purple']];
+ const warnDays=v.tage+v.ho>230?`<p style="color:var(--red);font-size:14px">Hinweis: ${v.tage+v.ho} Arbeitstage sind sehr viele. Üblich sind etwa 220–230 im Jahr.</p>`:'';
+ const rb=document.getElementById('rbarv');if(rb)rb.textContent='≈ '+eur(Math.round(sum/10)*10);
+ document.getElementById('res').innerHTML=`<small class="mono" style="color:var(--mute);font-weight:700">GESCHÄTZTE ERSTATTUNG ${y}</small>
+ <div class="big">≈ ${eur(Math.round(sum/10)*10)}</div>
+ <p style="margin:0;color:var(--mute);font-size:14px">Grobe Schätzung. Das echte Ergebnis kann deutlich abweichen.</p>${warnDays}
+ <div class="rows">${parts.map(p=>`<div class="row"><span>${p[0]}</span><span class="tr"><i style="width:${Math.min(100,p[1]/mx*100)}%;background:${C(p[2])}"></i></span><b style="white-space:nowrap">${eur(p[1])}</b></div>`).join('')}
+ <div class="row"><span><b>Summe</b></span><span class="tr"><i style="width:${wk/mx*100}%;background:var(--green)"></i><span class="pm" style="left:${1230/mx*100}%" title="Pauschale 1.230 €"></span></span><b style="white-space:nowrap">${eur(wk)}</b></div></div>
+ <div class="calc"><div><span>Werbungskosten über der Pauschale (rote Linie: 1.230 €)</span><b>${eur(Math.max(0,wk-1230))}</b></div>
+ <div><span>Steuerersparnis dadurch und durch Spenden</span><b>${eur(diff)}</b></div>
+ <div><span>Handwerker: 20 % der Arbeitskosten</span><b>${eur(hw)}</b></div>
+ <div><span>Dein Grenzsteuersatz (geschätzt)</span><b>${gs} %</b></div></div>
+ <p style="font-size:13px;color:var(--mute);margin-bottom:0">Annahmen: Steuerklasse I, ganzes Jahr gearbeitet, Lohnsteuer passend zur Pauschale abgezogen, Vorsorge pauschal 20 % vom Lohn. Solidaritätszuschlag und Kirchensteuer nicht berücksichtigt.</p>`;
+}
+
+/* ---------- Seitenleiste mit Suche ---------- */
+const side=document.getElementById('sideList'),such=document.getElementById('such');
+function sideRender(){
+ const q=(such.value||'').toLowerCase().trim(),cur=location.hash.replace('#lektion-','');
+ side.innerHTML=`<a href="#start">Startseite</a><a href="#quiz">Quiz</a><a href="#rechner">Erstattungs-Rechner</a>`+AREAS.map(a=>{const ls=inArea(a.k).filter(l=>!q||(l.t+' '+l.sub+' '+l.steps.join(' ')).toLowerCase().includes(q));
+  return ls.length?`<h4 style="color:${C(a.c)}">${esc(a.name.toUpperCase())}</h4>`+ls.map(l=>`<a href="#lektion-${l.id}" class="${S.seen[l.id]?'seen':''} ${cur===l.id?'on':''}">${esc(l.t)}</a>`).join(''):''}).join('')||'<p>Nichts gefunden.</p>';
+}
+such.oninput=sideRender;
+
+/* ---------- Router ---------- */
+function route(){
+ stopPlayer();const h=location.hash.slice(1);
+ if(h.startsWith('bereich-'))vArea(h.slice(8));
+ else if(h.startsWith('lektion-'))vLesson(h.slice(8));
+ else if(h==='quiz')vQuiz();
+ else if(h==='rechner')vRechner();
+ else vStart();
+ sideRender();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+if('serviceWorker' in navigator && /kompassapps\.de$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+
+</body>
+</html>
