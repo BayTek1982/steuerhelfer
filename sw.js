@@ -1,5 +1,5 @@
 // Service Worker: App offline nutzbar. Bei jeder neuen Version VERSION erhöhen.
-const VERSION = 'steuerhelfer-v3';
+const VERSION = 'steuerhelfer-v3-k22';
 const FILES = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
